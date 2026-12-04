@@ -1,0 +1,277 @@
+/* ==== Ranglar va o'lchamlar bir joyda ==== */
+:root {
+  --asosiy: #6c5ce7;
+  --asosiy-toq: #4b3fc4;
+  --fon: #f4f5fb;
+  --oq: #ffffff;
+  --matn: #1f2340;
+  --kul: #7a7f9a;
+  --chiziq: #e3e5f0;
+  --radius: 14px;
+  --soya: 0 6px 20px rgba(31, 35, 64, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  background: var(--fon);
+  color: var(--matn);
+  line-height: 1.5;
+}
+
+/* ==== Yuqori qism ==== */
+.bosh {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background: var(--oq);
+  border-bottom: 1px solid var(--chiziq);
+}
+
+.logo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--asosiy);
+  text-decoration: none;
+}
+
+.menyu { display: flex; gap: 16px; margin-right: auto; }
+
+.menyu a {
+  color: var(--kul);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.menyu a:hover { color: var(--asosiy); }
+
+.savat-tugma {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--oq);
+  background: var(--asosiy);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.savat-tugma:hover { background: var(--asosiy-toq); }
+
+.badge {
+  min-width: 22px;
+  padding: 1px 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--asosiy);
+  background: var(--oq);
+  border-radius: 999px;
+}
+
+/* ==== Banner ==== */
+.banner {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--oq);
+  background: linear-gradient(135deg, var(--asosiy), #a29bfe);
+}
+
+.banner h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 5vw, 2.4rem); }
+.banner p { margin: 0; opacity: 0.9; }
+
+/* ==== Umumiy ==== */
+main { max-width: 1100px; margin: 0 auto; padding: 0 20px 60px; }
+
+.sarlavha { margin: 36px 0 16px; font-size: 1.35rem; }
+
+.qidiruv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: var(--kul);
+}
+
+.qidiruv input {
+  flex: 1;
+  max-width: 320px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--matn);
+  background: var(--oq);
+  border: 1px solid var(--chiziq);
+  border-radius: 10px;
+}
+
+.qidiruv input:focus {
+  outline: 2px solid var(--asosiy);
+  outline-offset: 1px;
+}
+
+/* ==== Mahsulotlar to'ri ==== */
+.royxat {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.karta {
+  display: flex;
+  flex-direction: column;
+  background: var(--oq);
+  border-radius: var(--radius);
+  box-shadow: var(--soya);
+  overflow: hidden;
+}
+
+.karta-rasm {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  font-size: 3.2rem;
+  background: #eef0ff;
+}
+
+.karta-tana {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  padding: 14px;
+}
+
+.karta-nomi { margin: 0; font-size: 1rem; }
+
+.karta-tavsif { margin: 0; font-size: 0.85rem; color: var(--kul); }
+
+.karta-narx { margin: 4px 0 8px; font-weight: 700; color: var(--asosiy); }
+
+.asosiy-tugma {
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--oq);
+  background: var(--asosiy);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+.asosiy-tugma:hover { background: var(--asosiy-toq); }
+
+.asosiy-tugma:disabled { background: var(--kul); cursor: default; }
+
+.bosh-matn { color: var(--kul); }
+
+.haqida p { color: var(--kul); }
+
+/* ==== Savat oynasi ==== */
+.savat-oyna {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, 100%);
+  height: 100%;
+  padding: 16px;
+  background: var(--oq);
+  box-shadow: -8px 0 30px rgba(31, 35, 64, 0.15);
+  transform: translateX(110%);
+  transition: transform 0.25s ease;
+}
+
+.savat-oyna.ochiq { transform: translateX(0); }
+
+.savat-bosh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--chiziq);
+}
+
+.savat-bosh h2 { margin: 0 0 10px; font-size: 1.15rem; }
+
+.savat-bosh button {
+  padding: 4px 10px;
+  font-size: 1rem;
+  color: var(--kul);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.savat-royxat {
+  flex: 1;
+  margin: 0;
+  padding: 10px 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.savat-qator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--chiziq);
+  font-size: 0.9rem;
+}
+
+.savat-qator .nomi { flex: 1; }
+
+.savat-qator button {
+  width: 26px;
+  height: 26px;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--matn);
+  background: var(--fon);
+  border: 1px solid var(--chiziq);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.savat-past { border-top: 1px solid var(--chiziq); padding-top: 10px; }
+
+.jami { margin: 0 0 10px; font-size: 1.05rem; }
+
+.savat-past .asosiy-tugma { width: 100%; }
+
+.parda {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(31, 35, 64, 0.35);
+}
+
+/* ==== Pastki qism ==== */
+.pastki {
+  padding: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--kul);
+  border-top: 1px solid var(--chiziq);
+}
+
+/* ==== Telefon uchun ==== */
+@media (max-width: 560px) {
+  .menyu { order: 3; width: 100%; margin-right: 0; }
+  .savat-tugma { margin-left: auto; }
+  .banner { padding: 32px 16px; }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navi Shop — onlayn do'kon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="bosh">
+    <a class="logo" href="index.html">🛍️ Navi Shop</a>
+
+    <nav class="menyu">
+      <a href="#mahsulotlar">Mahsulotlar</a>
+      <a href="#haqida">Biz haqimizda</a>
+    </nav>
+
+    <button class="savat-tugma" id="savatTugma" type="button">
+      🛒 Savat <span class="badge" id="savatSoni">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="banner">
+      <h1>Yangi kolleksiya 2026</h1>
+      <p>Qulay kiyimlar, arzon narxlar. Uydan chiqmasdan xarid qiling!</p>
+    </section>
+
+    <section id="mahsulotlar">
+      <h2 class="sarlavha">Mahsulotlar</h2>
+
+      <div class="qidiruv">
+        <label for="qidiruvInput">Qidirish</label>
+        <input id="qidiruvInput" type="search" placeholder="Masalan: futbolka">
+      </div>
+
+      <div class="royxat" id="royxat"><!-- mahsulotlar shu yerga chiqadi --></div>
+
+      <p class="bosh-matn" id="topilmadi" hidden>Hech narsa topilmadi 😔</p>
+    </section>
+
+    <section id="haqida" class="haqida">
+      <h2 class="sarlavha">Biz haqimizda</h2>
+      <p>Navi Shop — o'quv loyihasi uchun yasalgan kichik onlayn do'kon.
+         Buyurtma berish uchun mahsulotni savatga soling va «Buyurtma berish» tugmasini bosing.</p>
+    </section>
+  </main>
+
+  <!-- Savat oynasi -->
+  <aside class="savat-oyna" id="savatOyna" aria-hidden="true">
+    <div class="savat-bosh">
+      <h2>Savat</h2>
+      <button id="yopishTugma" type="button" aria-label="Savatni yopish">✕</button>
+    </div>
+
+    <ul class="savat-royxat" id="savatRoyxat"></ul>
+
+    <div class="savat-past">
+      <p class="jami">Jami: <b id="jamiNarx">0</b> so'm</p>
+      <button class="asosiy-tugma" id="buyurtmaTugma" type="button">Buyurtma berish</button>
+    </div>
+  </aside>
+
+  <div class="parda" id="parda" hidden></div>
+
+  <footer class="pastki">
+    <p>© 2026 Navi Shop — o'quv loyihasi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
